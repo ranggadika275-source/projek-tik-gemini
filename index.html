@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Projek TIK &amp; Asisten AI Gemini</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">TIK</span>
+        <div>
+          <h1>Portal Projek TIK</h1>
+          <p class="subtitle">Teknologi Informasi &amp; Komunikasi + Gemini API</p>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Navigasi Projek">
+        <button class="tab-btn active" data-tab="materi">1. Materi &amp; Kuis TIK</button>
+        <button class="tab-btn" data-tab="konverter">2. Konverter Bilangan</button>
+        <button class="tab-btn" data-tab="gemini">3. Asisten AI Gemini</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: MATERI & KUIS TIK -->
+    <section id="tab-materi" class="tab-panel active">
+      <div class="section-head">
+        <h2>Projek 1: Materi &amp; Kuis Interaktif TIK</h2>
+        <p>Pelajari dasar-dasar TIK lalu uji pemahamanmu dengan kuis interaktif atau buat soal baru memakai Gemini AI.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="pill">Jaringan Komputer</span>
+          <h3>Internet, IP Address &amp; DNS</h3>
+          <p>Setiap perangkat di jaringan memiliki alamat IP (IPv4/IPv6). DNS menerjemahkan nama domain seperti <code>github.com</code> menjadi alamat IP agar mudah diakses manusia.</p>
+          <button class="btn-outline ask-ai-topic" data-topic="Jelaskan cara kerja IP Address, DNS, dan HTTP dalam jaringan komputer untuk siswa TIK.">
+            Tanya Gemini tentang topik ini
+          </button>
+        </article>
+
+        <article class="card">
+          <span class="pill">Keamanan Siber</span>
+          <h3>Keamanan Digital &amp; Enkripsi</h3>
+          <p>Enkripsi (seperti HTTPS/TLS) melindungi data saat dikirim melalui internet. Gunakan kata sandi kuat dan autentikasi dua faktor (2FA) untuk mencegah peretasan.</p>
+          <button class="btn-outline ask-ai-topic" data-topic="Jelaskan konsep enkripsi HTTPS, phishing, dan pentingnya 2FA dalam keamanan siber.">
+            Tanya Gemini tentang topik ini
+          </button>
+        </article>
+
+        <article class="card">
+          <span class="pill">Pemrograman</span>
+          <h3>Algoritma &amp; Struktur Data</h3>
+          <p>Algoritma adalah langkah-langkah logis untuk menyelesaikan masalah. Pemahaman percabangan (<code>if/else</code>), perulangan (<code>loop</code>), dan array adalah fondasi rekayasa perangkat lunak.</p>
+          <button class="btn-outline ask-ai-topic" data-topic="Berikan contoh sederhana algoritma percabangan dan perulangan dalam kehidupan sehari-hari.">
+            Tanya Gemini tentang topik ini
+          </button>
+        </article>
+      </div>
+
+      <div class="card quiz-card">
+        <div class="quiz-header">
+          <div>
+            <h3>Kuis Cepat TIK</h3>
+            <p class="muted">Pilih jawaban yang paling tepat.</p>
+          </div>
+          <div class="quiz-actions">
+            <span id="quiz-score" class="score-badge">Skor: 0 / 0</span>
+            <button id="btn-reset-quiz" class="btn-secondary">Ulangi Kuis</button>
+          </div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KONVERTER SISTEM BILANGAN -->
+    <section id="tab-konverter" class="tab-panel">
+      <div class="section-head">
+        <h2>Projek 2: Konverter Sistem Bilangan Komputer</h2>
+        <p>Alat bantu pelajaran TIK untuk mengonversi bilangan Desimal, Biner, Oktal, dan Heksadesimal secara langsung.</p>
+      </div>
+
+      <div class="card converter-card">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="conv-input">Masukkan Nilai Bilangan</label>
+            <input id="conv-input" type="text" value="42" placeholder="Contoh: 42 atau 101010" />
+          </div>
+          <div class="form-group">
+            <label for="conv-base">Basis Awal</label>
+            <select id="conv-base">
+              <option value="10" selected>Desimal (Basis 10)</option>
+              <option value="2">Biner (Basis 2)</option>
+              <option value="8">Oktal (Basis 8)</option>
+              <option value="16">Heksadesimal (Basis 16)</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="conv-error" class="error-text hidden"></p>
+
+        <div class="grid-4 results-grid">
+          <div class="result-box">
+            <span class="result-label">Desimal (10)</span>
+            <strong id="res-dec">42</strong>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Biner (2)</span>
+            <strong id="res-bin">101010</strong>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Oktal (8)</span>
+            <strong id="res-oct">52</strong>
+          </div>
+          <div class="result-box">
+            <span class="result-label">Heksadesimal (16)</span>
+            <strong id="res-hex">2A</strong>
+          </div>
+        </div>
+
+        <div class="steps-box">
+          <h4>Penjelasan Langkah Konversi (Desimal &rarr; Biner)</h4>
+          <pre id="conv-steps"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ASISTEN AI GEMINI -->
+    <section id="tab-gemini" class="tab-panel">
+      <div class="section-head">
+        <h2>Projek 3: Asisten Belajar TIK (Gemini API)</h2>
+        <p>Terintegrasi dengan <code>gemini-4-hydrogen</code> melalui Gemini Interactions API (<code>/v1/interactions</code>) dengan memori percakapan (<code>previous_interaction_id</code>).</p>
+      </div>
+
+      <div class="card api-key-card">
+        <div class="form-row align-end">
+          <div class="form-group grow">
+            <label for="gemini-api-key">Gemini API Key (disimpan hanya di sesi browser ini)</label>
+            <input id="gemini-api-key" type="password" placeholder="Masukkan API key dari Google AI Studio..." />
+          </div>
+          <button id="btn-save-key" class="btn-primary">Simpan Key</button>
+          <button id="btn-clear-chat" class="btn-secondary">Reset Percakapan</button>
+        </div>
+        <p id="api-key-status" class="muted small">Belum ada API key. Masukkan API key untuk mengaktifkan chat &amp; generator soal AI.</p>
+      </div>
+
+      <div class="card chat-card">
+        <div class="quick-prompts">
+          <button class="chip" data-prompt="Buatkan 3 soal pilihan ganda TIK tentang jaringan komputer beserta kunci jawabannya.">
+            Buat 3 Soal Kuis Jaringan
+          </button>
+          <button class="chip" data-prompt="Jelaskan perbedaan RAM, ROM, dan SSD dengan bahasa yang mudah dipahami.">
+            Bedanya RAM, ROM, SSD
+          </button>
+          <button class="chip" data-prompt="Berikan 3 ide projek TIK kreatif untuk siswa SMA/SMK menggunakan HTML dan JavaScript.">
+            Ide Projek TIK Lainnya
+          </button>
+        </div>
+
+        <div id="chat-log" class="chat-log" aria-live="polite">
+          <div class="msg msg-bot">
+            <strong>Tutor TIK Gemini:</strong> Halo! Saya asisten belajar TIK berbasis Gemini API (<code>gemini-4-hydrogen</code>). Masukkan Gemini API Key di atas lalu tanyakan materi TIK apa saja.
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" type="text" placeholder="Tulis pertanyaan TIK kamu di sini..." required />
+          <button id="btn-send-chat" type="submit" class="btn-primary">Kirim</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>Projek TIK &bull; Dibuat dengan HTML, CSS, JavaScript &amp; Gemini Interactions API (<code>gemini-4-hydrogen</code>)</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
